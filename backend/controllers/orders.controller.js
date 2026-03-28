@@ -19,17 +19,11 @@ const placeOrder = async (req, res) => {
     await User.findByIdAndUpdate(userId, { cartData: {} });
 
     if (order) {
-      res.status(201).json({
+      return res.status(201).json({
         success: true,
         message: "Order Placed"
       })
-    } else {
-      res.status(400).json({
-        success: false,
-        message: "Placed Order Failed"
-      })
     }
-
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -45,17 +39,11 @@ const viewOrdersInAdmin = async (req, res) => {
     const orders = await Order.find();
 
     if (orders) {
-      res.status(200).json({
+      return res.status(200).json({
         success: true,
         orders
       });
-    } else {
-      res.status(400).json({
-        success: false,
-        message: 'Orders Not Found'
-      });
     }
-
   } catch (error) {
     res.status(500).json({
       success: false,
@@ -73,14 +61,9 @@ const viewOrdersInUser = async (req, res) => {
     const orders = await Order.find({ userId });
 
     if (orders) {
-      res.status(200).json({
+      return res.status(200).json({
         success: true,
         orders
-      });
-    } else {
-      res.status(400).json({
-        success: false,
-        message: 'Orders Not Found'
       });
     }
   } catch (error) {
@@ -139,7 +122,7 @@ const deleteOrderinUser = async (req, res) => {
     const orders = await Order.find({ userId });
 
     if (!orders) {
-      res.status(400).json({
+      return res.status(400).json({
         success: false,
         message: "User's Orders Not Found"
       })
@@ -147,7 +130,7 @@ const deleteOrderinUser = async (req, res) => {
 
     const order = await Order.findById(orderId);
     if (!order) {
-      res.status(400).json({
+      return res.status(400).json({
         success: false,
         message: "Order Not Found"
       })
