@@ -1,0 +1,211 @@
+import { useContext, useEffect, useState } from 'react'
+import { assets } from '../../assets/assets';
+import { Link } from 'react-router-dom';
+import { ShopContext } from '../../context/ShopContext';
+import { motion } from 'motion/react';
+
+const BestSellersProducts = () => {
+
+  const { products, setShowBrands, showBrands, setShowCategory, showCategory } = useContext(ShopContext);
+
+  const [bestSellersProducts, setBestSellersProducts] = useState([]);
+  const [filterProducts, setfilterProducts] = useState([]);
+  const [brands, setBrands] = useState([]);
+  const [category, setCategory] = useState([]);
+  const [sortType, setSortType] = useState('relavent');
+
+  const toggleBrands = (e) => {
+    if (brands.includes(e.target.value)) {
+      setBrands(b => b.filter(item => item !== e.target.value));
+    } else {
+      setBrands(b => [...b, e.target.value]);
+    }
+  }
+
+  const toggleCategory = (e) => {
+    if (category.includes(e.target.value)) {
+      setCategory(c => c.filter(item => item !== e.target.value));
+    } else {
+      setCategory(c => [...c, e.target.value]);
+    }
+  }
+
+  const applyProducts = () => {
+    let productsCopy = bestSellersProducts.slice();
+
+    if (brands.length > 0) {
+      productsCopy = productsCopy.filter(item => brands.includes(item.brand));
+    }
+
+    if (category.length > 0) {
+      productsCopy = productsCopy.filter(item => category.includes(item.category));
+    }
+
+    setfilterProducts(productsCopy);
+  }
+
+  const sortProducts = () => {
+    let fillterProductsCopy = filterProducts.slice();
+
+    switch (sortType) {
+      case 'low-high':
+        setfilterProducts(fillterProductsCopy.sort((a, b) => a.price - b.price));
+        break;
+
+      case 'high-low':
+        setfilterProducts(fillterProductsCopy.sort((a, b) => b.price - a.price));
+        break;
+
+      default:
+        applyProducts();
+        break;
+    }
+
+  }
+
+  useEffect(() => {
+    if (products.length > 0) {
+      let tempData = [];
+
+      products.map(item => {
+        if (item.bestSeller) {
+          return tempData.push(item);
+        }
+      });
+
+      setBestSellersProducts(tempData);
+    }
+  }, [products]);
+
+  useEffect(() => {
+    applyProducts();
+  }, [bestSellersProducts, brands, category])
+
+  useEffect(() => {
+    sortProducts();
+  }, [sortType]);
+
+  return (
+    <div className='px-[1.5vw] sm:px-[2.5vw] md:px-[3vw] mb-20'>
+      <div className='flex justify-between items-center my-6 font-semibold'>
+        <motion.p
+          className='text-[16px] md:text-2xl'
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.2, delay: 0.2 }}
+        >
+          BestSellers ({bestSellersProducts.length} Products)
+        </motion.p>
+
+        <motion.select
+          onChange={(e) => setSortType(e.target.value)}
+          className='border border-gray-500 px-2 text-sm md:px-3 md:text-base py-1 md:py-2 cursor-pointer outline-none'
+          initial={{ opacity: 0, x: 20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.2, delay: 0.2 }}
+        >
+          <option value="relavent"> Sort by: Relavent </option>
+          <option value="low-high"> Sort by: Low to High </option>
+          <option value="high-low"> Sort by: High to Low </option>
+        </motion.select>
+      </div>
+
+      <div className='flex flex-col gap-2 md:flex-row md:gap-12 overflow-x-hidden'>
+
+        <motion.div
+          className='md:min-h-60 font-semibold'
+          initial={{ opacity: 0, x: -20 }}
+          animate={{ opacity: 1, x: 0 }}
+          transition={{ duration: 0.2, delay: 0.2 }}
+        >
+          <p className='cursor-pointer text-base md:text-2xl mb-2 px-2 md:px-0'>All Filters</p>
+          <hr />
+
+          <div className='mt-4 md:min-w-60'>
+            <div className='mb-4'>
+              <p onClick={() => setShowBrands(!showBrands)} className='text-base md:text-xl cursor-pointer hover:text-gray-700 mb-2 px-2 md:px-0 flex justify-between items-center gap-2'>Sneakers Brands <img src={assets.dropdown_icon} className={`${showBrands ? 'rotate-90' : ''} h-4 mt-0.5`} /></p>
+
+              <div className={`${showBrands ? 'block' : 'hidden'} mt-4 px-2`}>
+                <div className='flex flex-col gap-3 text-sm md:text-base uppercase font-semibold'>
+                  <p className='grid grid-cols-[0.3fr_1fr_2fr] md:grid-cols-[0.5fr_2fr_1fr] md:gap-2 cursor-pointer'>
+                    <img src={assets.nike} className='h-3 mt-1 md:mt-2' />
+                    Nike
+                    <input onChange={toggleBrands} type="checkbox" className='w-4' value={'Nike'} />
+                  </p>
+
+                  <p className='grid grid-cols-[0.3fr_1fr_2fr] md:grid-cols-[0.5fr_2fr_1fr] md:gap-2 cursor-pointer'>
+                    <img src={assets.adidas} className='h-3 mt-1 md:mt-2' />
+                    Adidas
+                    <input onChange={toggleBrands} type="checkbox" className='w-4' value={'Adidas'} />
+                  </p>
+
+                  <p className='grid grid-cols-[0.3fr_1fr_2fr] md:grid-cols-[0.5fr_2fr_1fr] md:gap-2 cursor-pointer'>
+                    <img src={assets.newBalance} className='h-3 mt-1 md:mt-2' />
+                    New Balance
+                    <input onChange={toggleBrands} type="checkbox" className='w-4' value={'New Balance'} />
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <hr />
+
+            <div className='my-4'>
+              <p onClick={() => setShowCategory(!showCategory)} className='text-base md:text-xl cursor-pointer hover:text-gray-700 mb-2 px-2 md:px-0 flex justify-between items-center gap-2'> Gender Categoies <img src={assets.dropdown_icon} className={`${showCategory ? 'rotate-90' : ''} h-4 mt-0.5`} /></p>
+
+              <div className={`${showCategory ? 'block' : 'hidden'} mt-4 px-2`}>
+                <div className='flex flex-col gap-3 text-sm md:text-base uppercase font-semibold'>
+                  <p className='grid grid-cols-[0.3fr_1fr_2fr] md:grid-cols-[0.5fr_2fr_1fr] md:gap-2 cursor-pointer'>
+                    <img src={assets.menIcon} className='h-5 mt-0.5' />
+                    Men
+                    <input onChange={toggleCategory} type="checkbox" className='w-4' value={'Men'} />
+                  </p>
+
+                  <p className='grid grid-cols-[0.3fr_1fr_2fr] md:grid-cols-[0.5fr_2fr_1fr] md:gap-2 cursor-pointer'>
+                    <img src={assets.womenIcon} className='h-5 mt-0.5' />
+                    Women
+                    <input onChange={toggleCategory} type="checkbox" className='w-4' value={'Women'} />
+                  </p>
+
+                  <p className='grid grid-cols-[0.3fr_1fr_2fr] md:grid-cols-[0.5fr_2fr_1fr] md:gap-2 cursor-pointer'>
+                    <img src={assets.kidsIcon} className='h-5 mt-0.5' />
+                    Kids
+                    <input onChange={toggleCategory} type="checkbox" className='w-4' value={'Kids'} />
+                  </p>
+                </div>
+              </div>
+            </div>
+
+            <hr />
+          </div>
+        </motion.div>
+
+        <div className='mt-4 md:mt-0 grid grid-cols-2 md:grid-cols-3 gap-6 gap-y-10 gap-x-2 md:gap-x-6 overflow-hidden'>
+          {
+            filterProducts.map((item, index) =>
+              <Link key={index} to={`/product/${item._id}`} className='md:min-w-[450px]'>
+                <motion.div
+                  className='cursor-pointer'
+                  initial={{ opacity: 0, y: 20 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.3, delay: 0.2 }}
+                >
+                  <div>
+                    <img src={item.image[0]} className='w-full md:w-[320px] mb-3' />
+                    <div className='flex flex-col gap-1'>
+                      <p className='font-bold text-xs md:text-base '>{item.name}</p>
+                      <p className='font-semibold text-gray-500 text-xs md:text-base '>{item.description}</p>
+                      <p className='font-semibold text-xs md:text-base '>${item.price}</p>
+                    </div>
+                  </div>
+                </motion.div>
+              </Link>
+            )
+          }
+        </div>
+      </div>
+    </div>
+  )
+}
+
+export default BestSellersProducts
