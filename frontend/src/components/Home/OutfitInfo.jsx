@@ -13,8 +13,8 @@ const OutfitInfo = () => {
       >
         <img src={assets.menOutfit} className='w-[810px]' />
         <div className='absolute bottom-[10rem] md:bottom-[12rem] lg:bottom-[2rem] left-[3rem] md:left-[5rem] lg:left-[2rem] font-semibold'>
-          <p className=' text-[18px] md:text-[20px]'>Unisex Black Vapor Tracksuit</p>
-          <p className=' text-[1.2rem] md:text-[2rem]'>Best Stylish Fit For 2026</p>
+          <p className=' text-[15px] md:text-[20px]'>Unisex Black Vapor Tracksuit</p>
+          <p className=' text-[1rem] md:text-[2rem]'>Best Stylish Fit For 2026</p>
           <Link to={'/shop'}>
             <button className='bg-slate-50 text-black rounded-full py-2 w-24 mt-2 text-[18px]'>Shop</button>
           </Link>
@@ -28,9 +28,9 @@ const OutfitInfo = () => {
         transition={{ duration: 0.5, delay: 0.2 }}
       >
         <img src={assets.womenOutfit} className='w-[810px]' />
-        <div className='absolute bottom-[12rem] left-[12rem] sm:left-[22rem] lg:left-[20rem] font-semibold'>
-          <p className=' text-[18px] md:text-[20px]'>Unisex Black Vapor Tracksuit</p>
-          <p className=' text-[1.2rem] md:text-[2rem]'>Best Stylish Fit For 2026</p>
+        <div className='absolute top-[10rem] left-[10rem] sm:top-[2rem] sm:left-[22rem] lg:left-[20rem] font-semibold'>
+          <p className=' text-[15px] md:text-[20px]'>Unisex Black Vapor Tracksuit</p>
+          <p className=' text-[1rem] md:text-[2rem]'>Best Stylish Fit For 2026</p>
           <Link to={'/shop'}>
             <button className='bg-slate-50 text-black rounded-full py-2 w-24 mt-2 text-[18px]'>Shop</button>
           </Link>

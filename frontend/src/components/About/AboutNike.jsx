@@ -4,13 +4,14 @@ import { motion } from 'motion/react'
 const AboutNike = () => {
   return (
     <motion.div 
-      className='bg-black text-white py-20'
-      initial={{ opacity: 0, y: 20 }}
+      className='bg-black text-white py-10'
+      initial={{ opacity: 1, y: 0 }}
+      animate={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: 0.2 }}
     >
       <motion.p 
-        className='mb-8 font-bold px-[1.5vw] text-3xl'
+        className='mb-5 md:mb-8 font-bold px-[1.5vw] text-2xl md:text-3xl'
         initial={{ opacity: 1, x: 0 }}
         animate={{ opacity: 0, x: -20 }}
         whileInView={{ opacity: 1, x: 0 }}

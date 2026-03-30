@@ -56,11 +56,11 @@ const Product = () => {
         {
           productData
             ? <div>
-              <div className='flex flex-col md:flex-row gap-10 px-[3vw] sm:px-[4vw] md:px-[6vw] py-[3vw] md:py-[4vw] mt-10 md:mt-0'>
+              <div className='flex flex-col md:flex-row gap-3 md:gap-10 px-[3vw] sm:px-[4vw] md:px-[6vw] py-[3vw] md:py-[4vw] mt-10 md:mt-0'>
 
                 <div className='md:hidden flex flex-col'>
                   <p className='font-semibold text-xl'>{productData.name}</p>
-                  <p className='font-medium text-lg text-gray-500'>{productData.description}</p>
+                  <p className='font-medium text-base md:text-lg text-gray-500'>{productData.description}</p>
                   <div className='flex items-center gap-1'>
                     <img src={`/images/ratings/rating-${productData.ratings.stars * 10}.png`} className='h-4 ml-[-2px]' />
                     <p className='pl-0.5'>({productData.ratings.count})</p>
@@ -108,7 +108,7 @@ const Product = () => {
                     <div className='grid grid-cols-3 gap-y-2 gap-x-2 w-full md:w-[85%]'>
                       {
                         productData.sizes.map((item, index) =>
-                          <button key={index} onClick={() => setSize(item)} className={`w-36 md:w-40 border py-3 px-2 text-lg ${item === size ? 'border-orange-700' : ''}`}>{item}</button>
+                          <button key={index} onClick={() => setSize(item)} className={`w-28 sm:w-32 md:w-40 border py-3 px-2 text-sm sm:text-base md:text-lg ${item === size ? 'border-orange-700' : ''}`}>{item}</button>
                         )
                       }
                     </div>

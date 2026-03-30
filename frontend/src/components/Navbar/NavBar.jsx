@@ -20,7 +20,7 @@ const NavBar = () => {
     <div>
       <div className="bg-white flex justify-between items-center text-sm px-[1.5vw] sm:px-[2.5vw]">
         <Link to={'/'}>
-          <img src={assets.logo} className="w-24 md:w-28" />
+          <img src={assets.logo} className="w-[5.5rem] sm:w-24 md:w-28" />
         </Link>
 
         <div className="hidden lg:w-[450px] font-semibold ml-[11rem] lg:flex lg:items-center lg:gap-10">

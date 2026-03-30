@@ -8,10 +8,10 @@ const Footer = () => {
   const [showPolicy, setShowPolicy] = useState(false)
 
   return (
-    <div className='px-[2vw] md:px-[3vw]'>
+    <div className='px-[1vw] sm:px-[2vw] md:px-[3vw]'>
       <hr />
 
-      <div className='py-14 px-4 md:px-0 text-sm font-medium grid grid-cols-1 items-start md:grid-cols-[3.5fr_2fr_3fr_1fr] gap-y-4 md:gap-y-6'>
+      <div className='py-14 px-2 md:px-0 text-sm font-medium grid grid-cols-1 items-start md:grid-cols-[3.5fr_2fr_3fr_1fr] gap-y-4 md:gap-y-6'>
         <motion.div
           className='flex flex-col gap-2'
           initial={{ opacity: 1, x: 0 }}

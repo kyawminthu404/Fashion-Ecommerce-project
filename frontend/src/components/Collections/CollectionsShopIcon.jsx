@@ -14,7 +14,7 @@ const CollectionsShopIcon = () => {
   }, [products]);
 
   return (
-    <div className='my-16 pb-10 pl-[2vw]'>
+    <div className='my-16 pb-10 px-[2vw] md:pl-[2vw]'>
       <motion.div 
         className='text-[22px] md:text-[25px] mb-8'
         initial={{ opacity: 1, x: 0 }}

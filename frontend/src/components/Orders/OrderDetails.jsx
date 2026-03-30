@@ -18,13 +18,15 @@ const OrderDetails = ({ order }) => {
           transition={{ duration: 0.2, delay: 0.1 }}
         >
           <img src={assets.cart_icon} className='w-5' />
-          <p className='mt-1 uppercase'>{order._id}</p>
+          <p className=' mt-1 uppercase md:hidden'>{order._id.slice(20,26)}</p>
+          <p className=' mt-1 uppercase hidden md:block'>{order._id}</p>
         </motion.div>
 
         <motion.p
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.2, delay: 0.1 }}
+          className=' mt-1'
         >
           Amount: {currency}{order.amount}
         </motion.p>
@@ -33,6 +35,7 @@ const OrderDetails = ({ order }) => {
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           transition={{ duration: 0.2, delay: 0.1 }}
+          className='mt-1'
         >
           Payment: {order.paymentMethod}
         </motion.p>
@@ -47,7 +50,6 @@ const OrderDetails = ({ order }) => {
           Cannel Order
         </motion.button>
       </div>
-
 
       <motion.div
         className='hidden md:grid md:grid-cols-[3fr_3fr_0.9fr] md:gap-6 mx-[2vw] border-t rounded-lg shadow-sm shadow-gray-300 px-4 py-3 text-base mb-4 font-semibold'

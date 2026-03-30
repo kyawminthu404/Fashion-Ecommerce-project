@@ -4,8 +4,9 @@ import { assets } from '../../assets/assets'
 const AboutSection = () => {
   return (
     <motion.div
-      className='flex flex-col gap-3 md:flex-row md:justify-center md:items-center px-[2vw] md:px-[3vw] py-20 bg-black'
-      initial={{ opacity: 0, y: 20 }}
+      className='flex flex-col gap-3 md:flex-row md:justify-center md:items-center px-[3vw] md:px-[4vw] py-16 bg-black'
+      initial={{ opacity: 1, y: 0 }}
+      animate={{ opacity: 0, y: 40 }}
       whileInView={{ opacity: 1, y: 0 }}
       transition={{ duration: 0.3, delay: 0.2 }}
     >

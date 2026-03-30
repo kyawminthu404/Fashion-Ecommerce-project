@@ -177,7 +177,7 @@ const PlaceOrder = () => {
                 animate={{ opacity: 1, x: 0 }}
                 transition={{ duration: 0.3, delay: 0.3 }}
               >
-                <button type='submit' className='rounded-full lg:w-[250px] font-semibold bg-black text-white px-16 py-3'> PLACE ORDER </button>
+                <button type='submit' className='rounded-full w-full lg:w-[250px] font-semibold bg-black text-white px-16 py-3'> PLACE ORDER </button>
               </motion.div>
 
             </div>

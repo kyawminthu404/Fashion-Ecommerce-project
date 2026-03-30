@@ -50,7 +50,7 @@ const AllProducts = ({ search }) => {
     <div className='px-[1.5vw] sm:px-[2.5vw] md:px-[3vw] mb-20'>
       <div className='flex justify-between items-center my-6 font-semibold'>
         <motion.p
-          className='text-[18px] md:text-2xl'
+          className='text-[16px] sm:text-[18px] md:text-2xl'
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
           transition={{ duration: 0.2, delay: 0.2 }}

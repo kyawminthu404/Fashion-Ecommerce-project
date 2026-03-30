@@ -27,15 +27,15 @@ const CartItem = ({ productData, item }) => {
         <div className='grid grid-cols-[1fr_1.5fr] md:grid-cols-[1fr_2.2fr_1fr] gap-4 mt-6'>
           <img src={productData.image[0]} className='w-[200px]' />
 
-          <div className='flex flex-col gap-2'>
+          <div className='flex flex-col md:gap-2'>
             <p className='font-bold text-base md:text-[18px]'>{productData.name}</p>
 
-            <p className='font-semibold text-gray-500 text-base md:text-[17px]'>Brand: {productData.brand}</p>
+            <p className='font-semibold text-gray-500 text-sm md:text-[17px]'>Brand: {productData.brand}</p>
 
-            <p className='md:hidden flex font-semibold text-base md:text-[17px]'>${productData.price}.00</p>
+            <p className='md:hidden flex font-semibold text-sm md:text-[17px]'>${productData.price}.00</p>
 
             <div className='text-gray-600 font-semibold cursor-pointer mb-3'>
-              <p className='text-base md:text-[17px]'>Size: {item.size}</p>
+              <p className='text-sm md:text-[17px]'>Size: {item.size}</p>
               <p className={`${item.size.length > 2 ? 'w-24' : 'w-16'} h-[2px] border border-gray-600`}></p>
             </div>
           </div>

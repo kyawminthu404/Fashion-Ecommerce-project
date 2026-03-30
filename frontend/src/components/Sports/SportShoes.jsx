@@ -112,22 +112,22 @@ const SportShoes = () => {
             <div className='my-4'>
               <p onClick={() => setShowCategory(!showCategory)} className='text-base md:text-xl cursor-pointer hover:text-gray-700 mb-2 px-2 md:px-0 flex justify-between items-center gap-2'> Gender Categoies <img src={assets.dropdown_icon} className={`${showCategory ? 'rotate-90' : ''} h-4 mt-0.5`} /></p>
 
-              <div className={`${showCategory ? 'block' : 'hidden'} mt-4 px-2`}>
+              <div className={`${showCategory ? 'block' : 'hidden'} mt-4 px-2 md:px-0`}>
                 <div className='flex flex-col gap-3 text-sm md:text-base uppercase font-semibold'>
-                  <p className='grid grid-cols-[0.3fr_1fr_2fr] md:grid-cols-[0.5fr_2fr_1fr] md:gap-2 cursor-pointer'>
-                    <img src={assets.menIcon} className='h-6' />
+                  <p className='w-[650px] md:w-full grid grid-cols-[0.15fr_1fr_1.1fr] md:grid-cols-[0.2fr_1.5fr_0.1fr] md:gap-2 cursor-pointer'>
+                    <img src={assets.menIcon} className='h-6 md:mt-1' />
                     <label htmlFor="men" className=' mt-1'>Men</label>
                     <input id='men' onChange={toggleCategory} type="checkbox" className='w-4' value={'Men'} />
                   </p>
 
-                  <p className='grid grid-cols-[0.3fr_1fr_2fr] md:grid-cols-[0.5fr_2fr_1fr] md:gap-2 cursor-pointer'>
-                    <img src={assets.womenIcon} className='h-6' />
+                  <p className='w-[650px] md:w-full grid grid-cols-[0.15fr_1fr_1.1fr] md:grid-cols-[0.2fr_1.5fr_0.1fr] md:gap-2 cursor-pointer'>
+                    <img src={assets.womenIcon} className='h-6 md:mt-1' />
                     <label htmlFor="women" className=' mt-1'>Women</label>
                     <input id='women' onChange={toggleCategory} type="checkbox" className='w-4' value={'Women'} />
                   </p>
 
-                  <p className='grid grid-cols-[0.3fr_1fr_2fr] md:grid-cols-[0.5fr_2fr_1fr] md:gap-2 cursor-pointer'>
-                    <img src={assets.kidsIcon} className='h-6' />
+                  <p className='w-[650px] md:w-full grid grid-cols-[0.15fr_1fr_1.1fr] md:grid-cols-[0.2fr_1.5fr_0.1fr] md:gap-2 cursor-pointer'>
+                    <img src={assets.kidsIcon} className='h-6 md:mt-1' />
                     <label htmlFor="kids" className=' mt-1'>Kids</label>
                     <input id='kids' onChange={toggleCategory} type="checkbox" className='w-4' value={'Kids'} />
                   </p>
